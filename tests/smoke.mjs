@@ -469,7 +469,8 @@ async function aboutChecks(vp, wantH) {
   rec(tag, 'signature not clipped: ink incl. descenders inside its box, nothing clips it', rows.every(r => r.signInk.fonts && !r.signInk.clipped && r.signInk.descentSpace >= 0 && r.signInk.ascentSpace >= 0 && r.signInk.leftSpace >= -0.5 && r.signInk.rightSpace >= -0.5), JSON.stringify(rows[0].signInk));
   rec(tag, 'eyebrow "Rólam" sits inside the text card, directly above the heading', rows.every(r => r.inCard), rows.map(r => r.inCard).join(','));
   rec(tag, 'accent bar stays in flow (body starts below the lead + bar)', rows.every(r => r.barFlowGap >= -1)   /* the lead block includes the bar + its 18px margin, so the body must start at or below its bottom edge */, rows.map(r => Math.round(r.barFlowGap)).join(','));
-  rec(tag, 'heading max two lines', rows.every(r => r.h2lines <= 2), rows.map(r => r.h2lines).join(','));
+  const maxLines = vp.w >= 641 && vp.w <= 1100 && vp.h > vp.w ? 3 : 2;      // portrait tablets: the narrow text card breaks the heading into three lines (owner's choice)
+  rec(tag, `heading max ${maxLines} lines`, rows.every(r => r.h2lines <= maxLines), rows.map(r => r.h2lines).join(','));
   rec(tag, 'no console errors / failed requests', errs.length === 0, errs.slice(0, 3).join(' | '));
   await ctx.close();
 }
