@@ -18,7 +18,7 @@ window.IG_DATA = {
   handle: 'webdev_varbro',
   profileUrl: 'https://www.instagram.com/webdev_varbro/',
   name: 'Varga György',
-  bio: ['Weboldalak kisvállalkozásoknak', 'Dizájn, kód és mozgás', 'varbro.pro'],
+  bio: ['Weboldalak vállalkozásoknak', 'Dizájn, kód és mozgás', 'varbro.pro'],
   avatar: 'assets/instagram/avatar.webp',
   avatarFallback: 'assets/img/contact/contact-640.webp',
   qr: 'assets/instagram/qr.webp',
