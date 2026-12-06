@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <script>/* portrait tablets (641-1100px, portrait) get the phone layouts: one media list, used by style.css and the scripts */(function(){var V=window.VB=window.VB||{};V.PT='(min-width: 641px) and (max-width: 1100px) and (orientation: portrait)';V.PHONE='(max-width: 640px), '+V.PT;V.mqPT=window.matchMedia(V.PT);V.mqPhone=window.matchMedia(V.PHONE);V.desk=function(m,x){x=x?' and '+x:'';return '(min-width: '+m+'px) and (orientation: landscape)'+x+', (min-width: '+Math.max(1101,m)+'px)'+x;};var f=function(){document.documentElement.classList.toggle('is-portrait-tablet',V.mqPT.matches);};f();if(V.mqPT.addEventListener)V.mqPT.addEventListener('change',f);})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kapcsolat | VarBro – Weboldal készítés vállalkozásoknak</title>
+    <title>Kapcsolat | VarBro</title>
     <meta name="description" content="Vegye fel velem a kapcsolatot WhatsApp-on vagy e-mailben. Ingyenes konzultáció, 24 órán belül válaszolok.">
     <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="https://varbro.pro/whatsappcontact.html">
@@ -13,18 +13,58 @@
     <meta property="og:description" content="Vegye fel velem a kapcsolatot WhatsApp-on vagy e-mailben. Ingyenes konzultáció, 24 órán belül válaszolok.">
     <meta property="og:url" content="https://varbro.pro/whatsappcontact.html">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://varbro.pro/assets/img/brand/logovarbro.png">
+    <meta property="og:site_name" content="VarBro">
+    <meta property="og:locale" content="hu_HU">
+    <meta property="og:image" content="https://varbro.pro/assets/img/brand/og-varbro.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="VarBro – weboldal készítés kisvállalkozásoknak">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kapcsolat | VarBro">
+    <meta name="twitter:description" content="Vegye fel velem a kapcsolatot WhatsApp-on vagy e-mailben. Ingyenes konzultáció, 24 órán belül válaszolok.">
+    <meta name="twitter:image" content="https://varbro.pro/assets/img/brand/og-varbro.jpg">
+    <meta name="twitter:image:alt" content="VarBro – weboldal készítés kisvállalkozásoknak">
 
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "VarBro",
-        "url": "https://varbro.pro",
-        "telephone": "+36307840378",
-        "email": "info@varbro.pro",
-        "areaServed": "Hungary",
-        "serviceType": "Web Design"
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": "https://varbro.pro/whatsappcontact.html#webpage",
+                "name": "Kapcsolat | VarBro",
+                "url": "https://varbro.pro/whatsappcontact.html",
+                "inLanguage": "hu",
+                "isPartOf": {
+                    "@id": "https://varbro.pro/#website"
+                },
+                "about": {
+                    "@id": "https://varbro.pro/#business"
+                },
+                "breadcrumb": {
+                    "@id": "https://varbro.pro/whatsappcontact.html#breadcrumb"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://varbro.pro/whatsappcontact.html#breadcrumb",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Főoldal",
+                        "item": "https://varbro.pro/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Kapcsolat",
+                        "item": "https://varbro.pro/whatsappcontact.html"
+                    }
+                ]
+            }
+        ]
     }
     </script>
     <link rel="stylesheet" href="style.css?v=cr192">
@@ -52,7 +92,7 @@
     </button>
 </header>
 
-<div class="menu" id="menu" inert>
+<div class="menu" id="menu" data-track-loc="menu" inert>
     <nav class="menu__inner" aria-label="Főmenü">
         <ul class="menu__list">
             <li class="menu__item"><a class="menu__link" href="index.html#about">Rólam</a></li>
@@ -63,15 +103,15 @@
             <li class="menu__item"><a class="menu__link" href="index.html#contact">Kapcsolat</a></li>
         </ul>
         <div class="social-links menu__social">
-            <a href="https://wa.me/36307840378" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="WhatsApp"><i class="ic-b ic-b--whatsapp" aria-hidden="true"></i></a>
+            <a href="https://wa.me/36307840378" data-track="contact_whatsapp" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="WhatsApp"><i class="ic-b ic-b--whatsapp" aria-hidden="true"></i></a>
             <a href="https://www.facebook.com/profile.php?id=61590279064624" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="Facebook"><i class="ic-b ic-b--facebook-f" aria-hidden="true"></i></a>
             <a href="https://www.instagram.com/webdev_varbro/" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="Instagram"><i class="ic-b ic-b--instagram" aria-hidden="true"></i></a>
-            <a href="mailto:info@varbro.pro" data-cursor="circle" aria-label="E-mail küldése"><i class="ic-b ic-b--envelope" aria-hidden="true"></i></a>
+            <a href="mailto:info@varbro.pro" data-track="contact_email" data-cursor="circle" aria-label="E-mail küldése"><i class="ic-b ic-b--envelope" aria-hidden="true"></i></a>
         </div>
     </nav>
 </div>
 
-<main id="main" tabindex="-1" class="contact-page-wrapper">
+<main data-track-loc="whatsappcontact" id="main" tabindex="-1" class="contact-page-wrapper">
     <div class="contact-card">
 
         <!-- Left Column -->
@@ -95,30 +135,30 @@
             <p class="contact-card__action">Keltsük életre az ötletét!</p>
             <p class="contact-card__desc">Írjon WhatsApp-on vagy küldjön e-mailt, és 24 órán belül felveszem Önnel a kapcsolatot egy ingyenes konzultáció érdekében.</p>
             <div class="contact-card__btns">
-                <a href="https://wa.me/36307840378" class="btn-wa-cta" target="_blank" rel="noopener noreferrer">
+                <a href="https://wa.me/36307840378" data-track="contact_whatsapp" class="btn-wa-cta" target="_blank" rel="noopener noreferrer">
                     <i class="ic-b ic-b--whatsapp" aria-hidden="true"></i> Írjon WhatsApp-on
                 </a>
-                <a href="mailto:info@varbro.pro" class="btn-email-cta">
+                <a href="mailto:info@varbro.pro" data-track="contact_email" class="btn-email-cta">
                     <i class="ic-b ic-b--envelope" aria-hidden="true"></i> Küldjön e-mailt
                 </a>
             </div>
-            <p class="contact-card__more"><a href="index.html#contact">Teljes ajánlatkérő űrlap</a></p>
+            <p class="contact-card__more"><a href="index.html#contact" data-track="cta_click">Teljes ajánlatkérő űrlap</a></p>
         </div>
 
     </div>
 </main>
 
-<footer data-theme="dark">
+<footer data-theme="dark" data-track-loc="footer">
     <div class="footer-container">
         <div class="footer-content">
             <div class="footer-section">
                 <h3 class="notranslate" translate="no"><span style="color:#fff;">Var</span>Bro</h3>
                 <p>Weboldalak, arculat és digitális megoldások magyar vállalkozásoknak.</p>
                 <div class="social-links">
-                    <a href="https://wa.me/36307840378" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="WhatsApp"><i class="ic-b ic-b--whatsapp" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/36307840378" data-track="contact_whatsapp" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="WhatsApp"><i class="ic-b ic-b--whatsapp" aria-hidden="true"></i></a>
                     <a href="https://www.facebook.com/profile.php?id=61590279064624" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="Facebook"><i class="ic-b ic-b--facebook-f" aria-hidden="true"></i></a>
                     <a href="https://www.instagram.com/webdev_varbro/" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="Instagram"><i class="ic-b ic-b--instagram" aria-hidden="true"></i></a>
-                    <a href="mailto:info@varbro.pro" data-cursor="circle" aria-label="E-mail küldése"><i class="ic-b ic-b--envelope" aria-hidden="true"></i></a>
+                    <a href="mailto:info@varbro.pro" data-track="contact_email" data-cursor="circle" aria-label="E-mail küldése"><i class="ic-b ic-b--envelope" aria-hidden="true"></i></a>
                 </div>
             </div>
             <div class="footer-section">
@@ -133,8 +173,8 @@
             </div>
             <div class="footer-section footer-section--contact">
                 <h4>Elérhetőség</h4>
-                <p><strong>WhatsApp:</strong> <a href="https://wa.me/36307840378" target="_blank" rel="noopener noreferrer">+36 30 784 0378</a></p>
-                <p><strong>E-mail:</strong> <a href="mailto:info@varbro.pro">info@varbro.pro</a></p>
+                <p><strong>WhatsApp:</strong> <a href="https://wa.me/36307840378" data-track="contact_whatsapp" target="_blank" rel="noopener noreferrer">+36 30 784 0378</a></p>
+                <p><strong>E-mail:</strong> <a href="mailto:info@varbro.pro" data-track="contact_email">info@varbro.pro</a></p>
                 <p><strong>Hely:</strong> Budapest, Magyarország</p>
                 <p class="footer-hours"><strong>Munkaidő:</strong> <span class="footer-hours__v"><span>H–P: 15:00–21:00</span><span>Szo–V: 0–24 (csak üzenet)</span></span></p>
             </div>
@@ -183,7 +223,7 @@
 </div>
 
 <script src="https://unpkg.com/lucide@1.66.0/dist/umd/lucide.js" defer></script>
-<script src="script.js?v=91" defer></script>
+<script src="script.js?v=92" defer></script>
 <script src="nav.js?v=10" defer></script>
 <script>/* custom cursor: mouse devices only. With a coarse primary pointer (touch) cursor.js is not loaded; it is fetched only if a real mouse moves (touch-screen laptops) */(function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.src='cursor.js?v=34';document.body.appendChild(s);}if(!window.matchMedia('(pointer: coarse)').matches){load();return;}addEventListener('pointermove',function f(e){if(e.pointerType==='mouse'){removeEventListener('pointermove',f);load();}},{passive:true});})();</script>
 <script src="js/footer.js?v=19" defer></script>

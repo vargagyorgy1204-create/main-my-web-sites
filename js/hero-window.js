@@ -434,7 +434,7 @@
     osQueue = cb;
     if (osState === 1) return;
     osState = 1;
-    var sc = document.createElement('script'); sc.src = 'js/hero-os.js?v=14'; sc.onload = function () { osState = 2; if (osQueue) { var f = osQueue; osQueue = null; f(); } }; sc.onerror = function () { osState = 0; };
+    var sc = document.createElement('script'); sc.src = 'js/hero-os.js?v=15'; sc.onload = function () { osState = 2; if (osQueue) { var f = osQueue; osQueue = null; f(); } }; sc.onerror = function () { osState = 0; };
     document.head.appendChild(sc);
   }
   function holdOn() {
@@ -456,6 +456,7 @@
   function openPanel(name) {
     osApp = name; demoUsed = true; try { window.sessionStorage.setItem('vb-hero-demo-used', '1'); } catch (e3) { /* ignore */ }
     apps.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.app === name ? 'true' : 'false'); });
+    if (name === 'msg' && window.VB && VB.trackEvent) VB.trackEvent('mini_os_message', { link_location: 'hero' });
     loadOS(function () {
       if (osApp !== name || !window.HeroOS) return;
       window.HeroOS.open(name, api);

@@ -246,6 +246,8 @@ if (form) {
             syncAll();
             await sentMorph(submitBtn);
             openThankYou(submitBtn);
+            const place = form.closest('[data-track-loc]');
+            if (window.VB && VB.trackEvent) VB.trackEvent('generate_lead', { form_location: place ? place.dataset.trackLoc : 'other' });
         } catch (err) {
             setStatus('Az üzenetet most nem sikerült elküldeni. Kérjük, próbálja újra, vagy írjon a info@varbro.pro címre.', 'error');
         } finally {
@@ -548,6 +550,23 @@ document.querySelectorAll('.modal-quote-btn, .modal-quote-link').forEach((button
     const CONSENT_DECLINED = 'declined';
     const GA_MEASUREMENT_ID = 'G-F5GJPXZWBH';
     let gaLoaded = false;
+    let gaAllowed = false;            // true only while the visitor's consent stands
+
+    /* GA4 events: without consent the call does nothing (nothing is queued for later) */
+    const trackEvent = (name, params) => {
+        if (!gaAllowed || !window.gtag) return;
+        window.gtag('event', name, params || {});
+    };
+    (window.VB = window.VB || {}).trackEvent = trackEvent;
+    /* clicks: <… data-track="event"> sends the event, the place is the closest data-track-loc (capture phase: other handlers cannot swallow it) */
+    document.addEventListener('click', (e) => {
+        const el = e.target.closest && e.target.closest('[data-track]');
+        if (!el) return;
+        const name = el.dataset.track;
+        const place = el.closest('[data-track-loc]');
+        const loc = place ? place.dataset.trackLoc : 'other';
+        trackEvent(name, name === 'cta_click' ? { cta_text: el.textContent.replace(/\s+/g, ' ').trim(), cta_location: loc } : { link_location: loc });
+    }, true);
 
     const getStoredConsent = () => {
         try {
@@ -581,6 +600,7 @@ document.querySelectorAll('.modal-quote-btn, .modal-quote-link').forEach((button
 
     const loadGa4 = () => {
         window['ga-disable-' + GA_MEASUREMENT_ID] = false;
+        gaAllowed = true;
         if (gaLoaded || window.gtag) return;
 
         window.dataLayer = window.dataLayer || [];
@@ -648,6 +668,7 @@ document.querySelectorAll('.modal-quote-btn, .modal-quote-link').forEach((button
 
     declineBtn.addEventListener('click', () => {
         saveConsent(CONSENT_DECLINED);
+        gaAllowed = false;
         window['ga-disable-' + GA_MEASUREMENT_ID] = true;
         clearGaCookies();
         hideBanner();

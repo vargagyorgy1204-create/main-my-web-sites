@@ -4,25 +4,67 @@
     <meta charset="UTF-8">
     <script>/* portrait tablets (641-1100px, portrait) get the phone layouts: one media list, used by style.css and the scripts */(function(){var V=window.VB=window.VB||{};V.PT='(min-width: 641px) and (max-width: 1100px) and (orientation: portrait)';V.PHONE='(max-width: 640px), '+V.PT;V.mqPT=window.matchMedia(V.PT);V.mqPhone=window.matchMedia(V.PHONE);V.desk=function(m,x){x=x?' and '+x:'';return '(min-width: '+m+'px) and (orientation: landscape)'+x+', (min-width: '+Math.max(1101,m)+'px)'+x;};var f=function(){document.documentElement.classList.toggle('is-portrait-tablet',V.mqPT.matches);};f();if(V.mqPT.addEventListener)V.mqPT.addEventListener('change',f);})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hogyan dolgozom | VarBro – Webfejlesztési megközelítés</title>
-    <meta name="description" content="Ismerje meg VarBro webfejlesztési módszertanát. Szisztematikus, modern és ügyfél-központú megközelítés kis vállalkozások digitális sikeréért.">
+    <title>Így dolgozom: a weboldal készítés lépései | VarBro</title>
+    <meta name="description" content="Az első beszélgetéstől az élesítésig: így készül az Ön weboldala. Átlátható lépések, rendszeres egyeztetés és alapos tesztelés minden eszközön.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://varbro.pro/myapproach.html">
 
-    <meta property="og:title" content="Hogyan dolgozom | VarBro">
-    <meta property="og:description" content="Ismerje meg VarBro webfejlesztési módszertanát. Szisztematikus, modern és ügyfél-központú megközelítés.">
+    <meta property="og:title" content="Így dolgozom: a weboldal készítés lépései | VarBro">
+    <meta property="og:description" content="Az első beszélgetéstől az élesítésig: így készül az Ön weboldala. Átlátható lépések, rendszeres egyeztetés és alapos tesztelés minden eszközön.">
     <meta property="og:url" content="https://varbro.pro/myapproach.html">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://varbro.pro/assets/img/brand/logovarbro.png">
+    <meta property="og:site_name" content="VarBro">
+    <meta property="og:locale" content="hu_HU">
+    <meta property="og:image" content="https://varbro.pro/assets/img/brand/og-varbro.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="VarBro – weboldal készítés kisvállalkozásoknak">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Így dolgozom: a weboldal készítés lépései | VarBro">
+    <meta name="twitter:description" content="Az első beszélgetéstől az élesítésig: így készül az Ön weboldala. Átlátható lépések, rendszeres egyeztetés és alapos tesztelés minden eszközön.">
+    <meta name="twitter:image" content="https://varbro.pro/assets/img/brand/og-varbro.jpg">
+    <meta name="twitter:image:alt" content="VarBro – weboldal készítés kisvállalkozásoknak">
 
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "VarBro",
-        "url": "https://varbro.pro",
-        "areaServed": "Hungary",
-        "serviceType": "Web Design"
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": "https://varbro.pro/myapproach.html#webpage",
+                "name": "Így dolgozom: a weboldal készítés lépései | VarBro",
+                "url": "https://varbro.pro/myapproach.html",
+                "inLanguage": "hu",
+                "isPartOf": {
+                    "@id": "https://varbro.pro/#website"
+                },
+                "about": {
+                    "@id": "https://varbro.pro/#business"
+                },
+                "breadcrumb": {
+                    "@id": "https://varbro.pro/myapproach.html#breadcrumb"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://varbro.pro/myapproach.html#breadcrumb",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Főoldal",
+                        "item": "https://varbro.pro/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Így dolgozom",
+                        "item": "https://varbro.pro/myapproach.html"
+                    }
+                ]
+            }
+        ]
     }
     </script>
     <script>if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("ap-pre");</script>
@@ -51,7 +93,7 @@
     </button>
 </header>
 
-<div class="menu" id="menu" inert>
+<div class="menu" id="menu" data-track-loc="menu" inert>
     <nav class="menu__inner" aria-label="Főmenü">
         <ul class="menu__list">
             <li class="menu__item"><a class="menu__link" href="index.html#about">Rólam</a></li>
@@ -62,10 +104,10 @@
             <li class="menu__item"><a class="menu__link" href="index.html#contact">Kapcsolat</a></li>
         </ul>
         <div class="social-links menu__social">
-            <a href="https://wa.me/36307840378" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="WhatsApp"><i class="ic-b ic-b--whatsapp" aria-hidden="true"></i></a>
+            <a href="https://wa.me/36307840378" data-track="contact_whatsapp" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="WhatsApp"><i class="ic-b ic-b--whatsapp" aria-hidden="true"></i></a>
             <a href="https://www.facebook.com/profile.php?id=61590279064624" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="Facebook"><i class="ic-b ic-b--facebook-f" aria-hidden="true"></i></a>
             <a href="https://www.instagram.com/webdev_varbro/" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="Instagram"><i class="ic-b ic-b--instagram" aria-hidden="true"></i></a>
-            <a href="mailto:info@varbro.pro" data-cursor="circle" aria-label="E-mail küldése"><i class="ic-b ic-b--envelope" aria-hidden="true"></i></a>
+            <a href="mailto:info@varbro.pro" data-track="contact_email" data-cursor="circle" aria-label="E-mail küldése"><i class="ic-b ic-b--envelope" aria-hidden="true"></i></a>
         </div>
     </nav>
 </div>
@@ -119,8 +161,8 @@
         </ol>
 
         <p class="ap-text ap-closing">Segítek Önnek kitűnni a versenytársak közül, és egy olyan digitális terméket adok át, amelyre valóban büszke lehet.</p>
-        <div class="about-bio-foot">
-          <div class="cta-row__btn cta-row__btn--no-arrow"><a class="hbtn hbtn--primary" href="index.html#contact"><span class="hbtn__glow" aria-hidden="true"></span><span class="hbtn__fill" aria-hidden="true"></span><span class="hbtn__rip" aria-hidden="true"></span><span class="hbtn__text"><span class="hbtn__roll" data-text="KAPCSOLAT">KAPCSOLAT</span></span></a></div>
+        <div class="about-bio-foot" data-track-loc="myapproach_intro">
+          <div class="cta-row__btn cta-row__btn--no-arrow"><a class="hbtn hbtn--primary" href="index.html#contact" data-track="cta_click"><span class="hbtn__glow" aria-hidden="true"></span><span class="hbtn__fill" aria-hidden="true"></span><span class="hbtn__rip" aria-hidden="true"></span><span class="hbtn__text"><span class="hbtn__roll" data-text="KAPCSOLAT">KAPCSOLAT</span></span></a></div>
         </div>
       </div>
     </div>
@@ -163,11 +205,11 @@
       </div>
     </section>
 
-    <section class="ap-sec ap-cta ap-rv" aria-labelledby="ap-cta-h">
+    <section class="ap-sec ap-cta ap-rv" data-track-loc="myapproach_cta" aria-labelledby="ap-cta-h">
       <h2 class="ap-h2" id="ap-cta-h">Beszéljünk az Ön weboldaláról</h2>
       <p class="ap-sub">Az első konzultáció ingyenes, és semmire nem kötelez.</p>
       <div class="ap-cta__actions">
-        <div class="cta-row__btn cta-row__btn--no-arrow"><a class="hbtn hbtn--primary" href="index.html#contact"><span class="hbtn__glow" aria-hidden="true"></span><span class="hbtn__fill" aria-hidden="true"></span><span class="hbtn__rip" aria-hidden="true"></span><span class="hbtn__text"><span class="hbtn__roll" data-text="INGYENES KONZULTÁCIÓ">INGYENES KONZULTÁCIÓ</span></span></a></div>
+        <div class="cta-row__btn cta-row__btn--no-arrow"><a class="hbtn hbtn--primary" href="index.html#contact" data-track="cta_click"><span class="hbtn__glow" aria-hidden="true"></span><span class="hbtn__fill" aria-hidden="true"></span><span class="hbtn__rip" aria-hidden="true"></span><span class="hbtn__text"><span class="hbtn__roll" data-text="INGYENES KONZULTÁCIÓ">INGYENES KONZULTÁCIÓ</span></span></a></div>
         <a class="text-link" href="index.html#services" data-cursor="pill"><span class="text-link__label">Szolgáltatások megtekintése</span></a>
       </div>
     </section>
@@ -179,17 +221,17 @@
 
 </main>
 
-<footer data-theme="dark">
+<footer data-theme="dark" data-track-loc="footer">
     <div class="footer-container">
         <div class="footer-content">
             <div class="footer-section">
                 <h3 class="notranslate" translate="no"><span style="color:#fff;">Var</span>Bro</h3>
                 <p>Weboldalak, arculat és digitális megoldások magyar vállalkozásoknak.</p>
                 <div class="social-links">
-                    <a href="https://wa.me/36307840378" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="WhatsApp"><i class="ic-b ic-b--whatsapp" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/36307840378" data-track="contact_whatsapp" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="WhatsApp"><i class="ic-b ic-b--whatsapp" aria-hidden="true"></i></a>
                     <a href="https://www.facebook.com/profile.php?id=61590279064624" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="Facebook"><i class="ic-b ic-b--facebook-f" aria-hidden="true"></i></a>
                     <a href="https://www.instagram.com/webdev_varbro/" target="_blank" rel="noopener noreferrer" data-cursor="circle" aria-label="Instagram"><i class="ic-b ic-b--instagram" aria-hidden="true"></i></a>
-                    <a href="mailto:info@varbro.pro" data-cursor="circle" aria-label="E-mail küldése"><i class="ic-b ic-b--envelope" aria-hidden="true"></i></a>
+                    <a href="mailto:info@varbro.pro" data-track="contact_email" data-cursor="circle" aria-label="E-mail küldése"><i class="ic-b ic-b--envelope" aria-hidden="true"></i></a>
                 </div>
             </div>
             <div class="footer-section">
@@ -204,8 +246,8 @@
             </div>
             <div class="footer-section footer-section--contact">
                 <h4>Elérhetőség</h4>
-                <p><strong>WhatsApp:</strong> <a href="https://wa.me/36307840378" target="_blank" rel="noopener noreferrer">+36 30 784 0378</a></p>
-                <p><strong>E-mail:</strong> <a href="mailto:info@varbro.pro">info@varbro.pro</a></p>
+                <p><strong>WhatsApp:</strong> <a href="https://wa.me/36307840378" data-track="contact_whatsapp" target="_blank" rel="noopener noreferrer">+36 30 784 0378</a></p>
+                <p><strong>E-mail:</strong> <a href="mailto:info@varbro.pro" data-track="contact_email">info@varbro.pro</a></p>
                 <p><strong>Hely:</strong> Budapest, Magyarország</p>
                 <p class="footer-hours"><strong>Munkaidő:</strong> <span class="footer-hours__v"><span>H–P: 15:00–21:00</span><span>Szo–V: 0–24 (csak üzenet)</span></span></p>
             </div>
@@ -255,7 +297,7 @@
 
 
 <script src="https://unpkg.com/lucide@1.66.0/dist/umd/lucide.js" defer></script>
-<script src="script.js?v=91" defer></script>
+<script src="script.js?v=92" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js" defer></script>

@@ -442,11 +442,12 @@
     function run(p) {
       lock(true); var t = typing();
       post(p).then(function () {
+        if (!hp.value && window.VB && VB.trackEvent) VB.trackEvent('generate_lead', { form_location: 'hero_mini_os' });
         t.remove(); payload = null; busy = false; setStage('done'); ta.value = ''; grow(); ta.placeholder = 'Üzenet elküldve'; var had = f.contains(document.activeElement); nw.hidden = false; note.hidden = true; if (had) nw.focus(); ta.disabled = true; go.disabled = true;
         var t2 = typing(); later(function () { t2.remove(); bubble('l', 'Köszönöm! Hamarosan jelentkezem. Szép napot! ✓✓'); }, 800);
       }).catch(function () {
         t.remove(); lock(false); payload = p;
-        bubble('l', 'Hiba történt, kérem próbálja újra, vagy írjon <a href="' + WA + '" target="_blank" rel="noopener">WhatsAppon</a>.<button type="button" class="mc__retry" data-retry>Újrapróba</button>').classList.add('is-err');
+        bubble('l', 'Hiba történt, kérem próbálja újra, vagy írjon <a href="' + WA + '" data-track="contact_whatsapp" target="_blank" rel="noopener">WhatsAppon</a>.<button type="button" class="mc__retry" data-retry>Újrapróba</button>').classList.add('is-err');
       });
     }
     function send() {
