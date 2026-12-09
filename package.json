@@ -1,0 +1,12 @@
+{
+  "name": "varbro-site",
+  "private": true,
+  "description": "VarBro static site (GitHub Pages, no build step). package.json only holds the test tooling.",
+  "scripts": {
+    "test": "node tests/smoke.mjs --quick",
+    "test:full": "node tests/smoke.mjs --full"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
